@@ -17,9 +17,13 @@ that gap the way `stellar-anchor-tests` fills it for SEP-24/31 anchors, and in
 doing so has already surfaced three reproducible defects in the official SDKs
 (`stellar-mpp-sdk#66`, `#67`, `#70`), not hypothetical bugs.
 
-Testnet only. Mainnet is explicitly out of scope, and a target cannot opt a run
-into it: Wasit signs only for the network the run names, and a challenge for
-any other gets nothing signed. Not a security audit: no
+Testnet by default. Since 0.8.0 there is one opt-in for x402 payment checks on
+Stellar mainnet, capped at $1 a payment and $5 a run, that only the person who
+runs Wasit switches on (`wasit run --mainnet`, or start-up settings of the MCP
+server). An agent cannot turn it on, a tool argument cannot name mainnet, and a
+target cannot opt a run into it: Wasit signs only for the network the run
+names, and a challenge for any other gets nothing signed. MPP never pays on
+mainnet. Not a security audit: no
 source or bytecode is read. Complementary to Scout, the Certora Sunbeam
 Prover, Komet, and OpenZeppelin's Soroban detectors, not a replacement for any
 of them.
@@ -38,12 +42,12 @@ of them.
 
 | Task | File |
 |---|---|
-| Run checks from a terminal, interactively or scripted | [`docs/guides/cli.md`](https://github.com/wasit-dev/wasit/blob/main/docs/guides/cli.md) |
-| Wire an MCP client (Claude Code, Claude Desktop, other) | [`docs/guides/mcp.md`](https://github.com/wasit-dev/wasit/blob/main/docs/guides/mcp.md) |
-| Look up what a specific check ID (`X402-0x`, `MPP-0x`) asserts | [`docs/CHECKS.md`](https://github.com/wasit-dev/wasit/blob/main/docs/CHECKS.md) |
-| Set up testnet keys and environment variables | [`docs/guides/configuration.md`](https://github.com/wasit-dev/wasit/blob/main/docs/guides/configuration.md) |
-| Understand what a passing result does and does not mean | [`docs/design/scope-boundary.md`](https://github.com/wasit-dev/wasit/blob/main/docs/design/scope-boundary.md) |
-| Understand how FAIL, ERROR and SKIP differ | [`docs/design/error-model.md`](https://github.com/wasit-dev/wasit/blob/main/docs/design/error-model.md) |
+| Run checks from a terminal, interactively or scripted | [`docs/guides/cli.md`](https://github.com/wasit-labs/wasit/blob/main/docs/guides/cli.md) |
+| Wire an MCP client (Claude Code, Claude Desktop, other) | [`docs/guides/mcp.md`](https://github.com/wasit-labs/wasit/blob/main/docs/guides/mcp.md) |
+| Look up what a specific check ID (`X402-0x`, `MPP-0x`) asserts | [`docs/CHECKS.md`](https://github.com/wasit-labs/wasit/blob/main/docs/CHECKS.md) |
+| Set up testnet keys and environment variables | [`docs/guides/configuration.md`](https://github.com/wasit-labs/wasit/blob/main/docs/guides/configuration.md) |
+| Understand what a passing result does and does not mean | [`docs/design/scope-boundary.md`](https://github.com/wasit-labs/wasit/blob/main/docs/design/scope-boundary.md) |
+| Understand how FAIL, ERROR and SKIP differ | [`docs/design/error-model.md`](https://github.com/wasit-labs/wasit/blob/main/docs/design/error-model.md) |
 
 ## Essentials
 
@@ -114,6 +118,6 @@ through, not a bug report against the service.
 
 ## Links
 
-Repository: https://github.com/wasit-dev/wasit
+Repository: https://github.com/wasit-labs/wasit
 Site: https://usewasit.dev
 Packages: `@wasit-dev/core`, `@wasit-dev/cli`, `@wasit-dev/server` on npm
